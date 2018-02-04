@@ -1,1 +1,1 @@
-Welcome to the nikolag-square wiki!
+In construction
