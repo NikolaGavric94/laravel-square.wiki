@@ -4,6 +4,7 @@ If you are viewing this wiki page you have completed our [_Installation guide_](
 
 Check our examples:
 
+- [Simple examples](https://github.com/NikolaGavric94/nikolag-square/wiki/Simple%20Examples)
 - [Customer system examples](https://github.com/NikolaGavric94/nikolag-square/wiki/Customer%20Examples)
 - [Order system examples](https://github.com/NikolaGavric94/nikolag-square/wiki/Order%20Examples)
 
