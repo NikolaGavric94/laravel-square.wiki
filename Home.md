@@ -1,18 +1,36 @@
-## Home
+## Welcome
 
-If you are viewing this wiki page you have completed our [_Installation guide_](https://github.com/NikolaGavric94/nikolag-square#installation-guide) and you are looking for more examples.
+If you are viewing this wiki page you have completed our [_Installation guide_](https://github.com/NikolaGavric94/laravel-square#installation-guide)
+
+Here you can check out the rest of our package: `classes, traits, facades, examples`
+
+Check all of our facades and their methods:
+
+- [Square](https://github.com/NikolaGavric94/laravel-square/wiki/Square%20Facade)
+
+Check all of our traits and their methods:
+
+- [HasProducts](https://github.com/NikolaGavric94/laravel-square/wiki/HasProducts%20Trait)
+- [HasCustomers](https://github.com/NikolaGavric94/laravel-square/wiki/HasCustomers%20Trait)
 
 Check our examples:
 
-- [Simple examples](https://github.com/NikolaGavric94/nikolag-square/wiki/Simple%20Examples)
-- [Customer system examples](https://github.com/NikolaGavric94/nikolag-square/wiki/Customer%20Examples)
-- [Order system examples](https://github.com/NikolaGavric94/nikolag-square/wiki/Order%20Examples)
+- [Simple](https://github.com/NikolaGavric94/laravel-square/wiki/Simple%20Examples)
+- [With Customer system](https://github.com/NikolaGavric94/laravel-square/wiki/Customer%20Examples)
+- [With Order system](https://github.com/NikolaGavric94/laravel-square/wiki/Order%20Examples)
 
 Read about our individual classes:
 
+- [Transaction](https://github.com/NikolaGavric94/laravel-square/wiki/Transactions)
+
+- Customer system
+
+    - [Customer](https://github.com/NikolaGavric94/laravel-square/wiki/Customers)
+    - [User](https://github.com/NikolaGavric94/laravel-square/wiki/Users)
+
 - Order system
 
-	- [Discount](https://github.com/NikolaGavric94/nikolag-square/wiki/Discounts)
-	- [Order](https://github.com/NikolaGavric94/nikolag-square/wiki/Orders)
-	- [Product](https://github.com/NikolaGavric94/nikolag-square/wiki/Products)
-	- [Tax](https://github.com/NikolaGavric94/nikolag-square/wiki/Taxes)
+	- [Discount](https://github.com/NikolaGavric94/laravel-square/wiki/Discounts)
+	- [Order](https://github.com/NikolaGavric94/laravel-square/wiki/Orders)
+	- [Product](https://github.com/NikolaGavric94/laravel-square/wiki/Products)
+	- [Tax](https://github.com/NikolaGavric94/laravel-square/wiki/Taxes)

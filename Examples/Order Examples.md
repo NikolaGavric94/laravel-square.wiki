@@ -1,7 +1,7 @@
 ## Examples of charging, creating and saving orders
 
 Imagine we have the following data available **(don't skip this part)**
-```javascript
+```php
 //$amount is in USD currency and is in smallest denomination (cents). ($amount = 200 == 2 Dollars)
 $amount = 1000;
 
@@ -56,7 +56,7 @@ $order = array(
 
 ## Create and save an order
 ##### Facade approach
-```javascript
+```php
 //Simple create and save
 $square = Square::setOrder($order, $location_id)->save();
 
@@ -86,7 +86,7 @@ $square = Square::setOrder($order, $location_id)
 
 ## Charge against the order
 ##### Facade approach
-```javascript
+```php
 //Let's assume you pulled Order model from database and stored it inside $order
 ...
 //Simple charge
@@ -103,7 +103,7 @@ $square = Square::setOrder($order, $location_id)
 ```
 
 ##### Trait approach
-```javascript
+```php
 //Let's assume you pulled Order model from database and stored it inside $order
 ...
 //Simple charge
@@ -122,34 +122,34 @@ $order->charge($amount, $formNonce, $location_id, $merchant, $customer, 'RSD');
 ## Order relationships and other functions inside HasProduct trait
 
 ##### Check if order contains a tax
-```javascript
+```php
 //$tax can be either array or \Nikolag\Square\Models\Tax
 $order->hasTax($tax);
 ```
 
 ##### Check if order contains a discount
-```javascript
+```php
 //$discount can be either array or \Nikolag\Square\Models\Discount
 $order->hasDiscount($discount);
 ```
 
 ##### Check if order contains a product
-```javascript
+```php
 //$product can be either array or \Nikolag\Square\Models\Product
 $order->hasProduct($product);
 ```
 
 ##### Retrieve all taxes for order
-```javascript
+```php
 $order->taxes;
 ```
 
 ##### Retrieve all discounts for order
-```javascript
+```php
 $order->discounts;
 ```
 
 ##### Retrieve all products for order
-```javascript
+```php
 $order->products;
 ```

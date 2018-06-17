@@ -2,7 +2,7 @@
 Every `Order` must have at least one product. Each product can have one or more discounts/taxes.
 
 <p align="center" style="text-align: center;">
-	<img src="https://image.ibb.co/jOfrpx/nikolag_products_table.png" alt="nikolag products table" title="Nikolag Products Table Schema" />
+	<img src="https://image.ibb.co/jOfrpx/nikolag_products_table.png" alt="nikolag laravel square products table" title="Nikolag Laravel Square Products Table Schema" />
 	<br>
 	<i>Figure 1. Products table</i>
 </p>

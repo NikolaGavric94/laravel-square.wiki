@@ -1,7 +1,7 @@
 ## Simple examples
 
 Imagine we have the following data available **(don't skip this part)**
-```javascript
+```php
 $amount = 5000; //Is in USD currency and is in smallest denomination (cents). ($amount = 5000 == 50 Dollars)
 
 $formNonce = 'some nonce'; //nonce reference => https://docs.connect.squareup.com/articles/adding-payment-form
@@ -19,6 +19,6 @@ $options = [
 ```
 
 ## Charge
-```javascript
+```php
 Square::charge($options); // Simple charge
 ```

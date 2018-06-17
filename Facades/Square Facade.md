@@ -1,0 +1,104 @@
+#### Square Facade
+
+This is the main facade of this package which is responsible for all interactions with Square API.
+
+Property `$data` in `charge method` is an `array` and can have following attributes:
+
+```php
+$data = [
+    //Is in 'USD' currency and is in smallest denomination (cents). ($amount = 5000 == 50 Dollars)
+    'amount' => 5000,
+    
+    //nonce reference => https://docs.connect.squareup.com/articles/adding-payment-form
+    'card_nonce' => 'some_formce_nonce',
+    
+    //$location_id is id of a location from Square
+    'location_id' => 'some_location_id',
+    
+    //available currencies => https://docs.connect.squareup.com/api/connect/v2/?q=currency#type-currency
+    'currency' => 'USD'
+]
+```
+
+```php
+/**
+ * Charge a customer.
+ *
+ * @param array $data
+ *
+ * @return \Nikolag\Square\Models\Transaction
+ * @throws \Nikolag\Square\Exception on non-2xx response
+ */
+public function charge(array $data) {}
+
+/**
+ * Save collected data
+ *
+ * @return self
+ * @throws \Nikolag\Square\Exception on non-2xx response
+ */
+public function save() {}
+
+/**
+ * Transactions directly from Square API.
+ *
+ * @param array $options
+ *
+ * @return \SquareConnect\Model\ListLocationsResponse
+ * @throws \Nikolag\Square\Exception on non-2xx response
+ */
+public function transactions(array $options) {}
+
+/**
+ * Add a product to the order.
+ *
+ * @param mixed $product
+ * @param int $quantity
+ * @param string $currency
+ *
+ * @return self
+ */
+public function addProduct($product, int $quantity = 1, string $currency = "USD") {}
+
+/**
+ * Setter for order
+ *
+ * @param mixed $order
+ * @param string $locationId
+ * @param string $currency
+ *
+ * @return self
+ */
+public function setOrder($order, string $locationId, string $currency = "USD") {}
+
+/**
+ * Getter for customer.
+ * 
+ * @return mixed
+ */
+public function getCustomer() {}
+
+/**
+ * Setter for customer.
+ * 
+ * @param mixed $customer 
+ * @return self
+ */
+public function setCustomer($customer) {}
+
+/**
+ * Getter for customer.
+ * 
+ * @return mixed
+ */
+public function getMerchant() {}
+
+/**
+ * Setter for merchant.
+ * 
+ * @param mixed $merchant 
+
+ * @return self
+ */
+public function setMerchant($merchant) {}
+```

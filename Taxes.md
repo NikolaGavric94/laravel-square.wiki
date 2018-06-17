@@ -2,7 +2,7 @@
 Can be applied to both products and orders. Taxes are calculated last, this means that first order-level or product-level discounts will be calculated and afterwards taxes will apply. Product taxes are applied first, then order-level taxes are distributed to each product in the order.
 
 <p align="center" style="text-align: center;">
-	<img src="https://image.ibb.co/kHPebc/nikolag_taxes_table.png" alt="nikolag taxes table" title="Nikolag Taxes Table Schema" />
+	<img src="https://image.ibb.co/kHPebc/nikolag_taxes_table.png" alt="nikolag laravel square taxes table" title="Nikolag Laravel Square Taxes Table Schema" />
 	<br>
 	<i>Figure 1. Taxes table</i>
 </p>

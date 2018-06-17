@@ -2,7 +2,7 @@
 Can be applied to both products and orders. When applied to orders, the discount will reflect the price of each individual product rather than the whole order, so if you have 5 products and discount of 20 dollars, each product will get a 4 dollars discount.
 
 <p align="center" style="text-align: center;">
-	<img src="https://image.ibb.co/d4kfhH/nikolag_discounts_table.png" alt="nikolag discounts table" title="Nikolag Discount Table Schema" />
+	<img src="https://image.ibb.co/d4kfhH/nikolag_discounts_table.png" alt="nikolag laravel square discounts table" title="Nikolag Laravel Square Discount Table Schema" />
 	<br>
 	<i>Figure 1. Discounts table</i>
 </p>

@@ -1,7 +1,7 @@
 ## Examples of charging, creating and saving customers
 
 Imagine we have the following data available **(don't skip this part)**
-```javascript
+```php
 $amount = 5000; //Is in USD currency and is in smallest denomination (cents). ($amount = 5000 == 50 Dollars)
 $formNonce = 'some nonce'; //nonce reference => https://docs.connect.squareup.com/articles/adding-payment-form
 $location_id = 'some location id'; //$location_id is id of a location from Square
@@ -28,13 +28,13 @@ $customer = array(
 
 ## Create and save customers
 ##### Facade approach
-```javascript
+```php
 //Create and save a customer
 Square::setMerchant($merchant)->setCustomer($customer)->save();
 ```
 
 ##### Trait approach
-```javascript
+```php
 //Let's assume you pulled User model from database and stored it inside $merchant
 ...
 //Create and save a customer
@@ -43,7 +43,7 @@ $merchant->saveCustomer($customer);
 
 ## Charge
 ##### Facade approach
-```javascript
+```php
 //Simple charge
 Square::charge($options);
 
@@ -60,7 +60,7 @@ Square::setMerchant($merchant)->setCustomer($customer)->charge($options);
 ```
 
 ##### Trait approach
-```javascript
+```php
 //Simple charge
 $merchant->charge($amount, $formNonce, $location_id);
 
@@ -81,13 +81,13 @@ $merchant->charge($amount, $formNonce, $location_id, $customer, $currency);
 ## User (merchant) relationships and other functions inside HasCustomers trait
 
 ##### Check if merchant has a customer already
-```javascript
+```php
 //$customer can be either false or \Nikolag\Square\Models\Customer
 $customer = $merchant->hasCustomer('john.doe@gmail.com');
 ```
 
 ##### Retrieve transactions by status
-```javascript
+```php
 //$passed is Illuminate\Database\Eloquent\Collection of Nikolag\Square\Models\Transaction
 $passed = $merchant->passedTransactions;
 
@@ -99,13 +99,13 @@ $opened = $merchant->openedTransactions
 ```
 
 ##### Retrieve all transactions
-```javascript
+```php
 //$transactions is Illuminate\Database\Eloquent\Collection of Nikolag\Square\Models\Transaction
 $transactions = $merchant->transactions;
 ```
 
 ##### Retrieve all customers
-```javascript
+```php
 //$customers is Illuminate\Database\Eloquent\Collection of Nikolag\Square\Models\Customer
 $customers = $merchant->customers;
 ```
