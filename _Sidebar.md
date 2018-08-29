@@ -1,5 +1,6 @@
 Navigation
 ==========
+* [Home](https://github.com/NikolaGavric94/laravel-square/wiki/Home)
 * [Installation guide](https://github.com/NikolaGavric94/laravel-square/wiki/Installation-guide)
 * [Examples](https://github.com/NikolaGavric94/laravel-square/wiki/Simple-Examples)
 * [Examples with Customers](https://github.com/NikolaGavric94/laravel-square/wiki/Customer-Examples)
