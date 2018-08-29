@@ -6,7 +6,11 @@ But there are still couple of steps to do in order to use this package.
 
 ---
 
-Configuration files will automatically be published for you and you should check it out at `config/nikolag.php` before continuing.
+First you have to publish configuration files:
+```sh
+php artisan vendor:publish --tag=nikolag_config
+```
+Check configuration files out at `config/nikolag.php` before continuing.
 
 **Important:** If for some reason you can't see `square` driver inside of `connections` array, you'll have to add it manually. You can find configuration file [here](https://github.com/NikolaGavric94/laravel-square/blob/master/src/config/nikolag.php) and copy everything from inside `connections` array and **append** to your `connections` array inside of published config file (`config/nikolag.php`)
 
