@@ -1,5 +1,5 @@
 ## Installation guide
-`composer require laravel-square`
+`composer require nikolag/laravel-square`
 
 **Note:** Due to Laravel [Package Discovery](https://laravel.com/docs/5.6/packages#package-discovery), registering service providers and facades manually for this project as of Laravel 5.5 is deprecated and no longer required since the package is adapted to automatically register these stuff for you.
 But there are still couple of steps to do in order to use this package.
