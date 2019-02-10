@@ -13,7 +13,7 @@ $currency = 'USD'; //available currencies => https://docs.connect.squareup.com/a
 $options = [
   'amount' => $amount,
   'card_nonce' => $formNonce,
-  'location_id' => $locationd_id,
+  'location_id' => $location_id,
   'currency' => $currency
 ];
 ```
