@@ -1,12 +1,16 @@
 ## Installation guide
-`composer require laravel-square`
+`composer require nikolag/laravel-square`
 
 **Note:** Due to Laravel [Package Discovery](https://laravel.com/docs/5.6/packages#package-discovery), registering service providers and facades manually for this project as of Laravel 5.5 is deprecated and no longer required since the package is adapted to automatically register these stuff for you.
 But there are still couple of steps to do in order to use this package.
 
 ---
 
-Configuration files will automatically be published for you and you should check it out at `config/nikolag.php` before continuing.
+First you have to publish configuration files:
+```sh
+php artisan vendor:publish --tag=nikolag_config
+```
+Check configuration files out at `config/nikolag.php` before continuing.
 
 **Important:** If for some reason you can't see `square` driver inside of `connections` array, you'll have to add it manually. You can find configuration file [here](https://github.com/NikolaGavric94/laravel-square/blob/master/src/config/nikolag.php) and copy everything from inside `connections` array and **append** to your `connections` array inside of published config file (`config/nikolag.php`)
 

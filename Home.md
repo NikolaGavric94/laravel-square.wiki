@@ -2,6 +2,8 @@
 
 If you are viewing this wiki page you have completed our [_Installation guide_](https://github.com/NikolaGavric94/laravel-square#installation-guide)
 
+Much :heart: to [**Square**](https://squareup.com/) for supporting the article: https://medium.com/square-corner-blog/square-implementation-with-laravel-22a4ad3fe1ec
+
 Here you can check out the rest of our package: `classes, traits, facades, examples`
 
 Check all of our facades and their methods:
