@@ -40,14 +40,16 @@ public function charge(array $data) {}
 public function save() {}
 
 /**
- * Transactions directly from Square API.
+ * Payments directly from Square API.
+ * Please check: https://developer.squareup.com/reference/square/payments-api/list-payments#query-parameters
+ * for options that you can pass to this function.
  *
  * @param array $options
  *
- * @return \SquareConnect\Model\ListLocationsResponse
- * @throws \Nikolag\Square\Exception on non-2xx response
+ * @return \SquareConnect\Model\ListPaymentsResponse
+ * @throws ApiException
  */
-public function transactions(array $options) {}
+public function payments(array $options) {}
 
 /**
  * Add a product to the order.
