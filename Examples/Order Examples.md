@@ -13,7 +13,7 @@ $location_id = 'some location id';
 
 $options = array(
   'amount' => $amount,
-  'card_nonce' => $formNonce,
+  'source_id' => $formNonce,
   'location_id' => $location_id
 );
 

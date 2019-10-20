@@ -10,7 +10,7 @@ $data = [
     'amount' => 5000,
     
     //nonce reference => https://docs.connect.squareup.com/articles/adding-payment-form
-    'card_nonce' => 'some_formce_nonce',
+    'source_id' => 'some_formce_nonce',
     
     //$location_id is id of a location from Square
     'location_id' => 'some_location_id',

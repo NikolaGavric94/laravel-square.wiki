@@ -8,7 +8,7 @@ $location_id = 'some location id'; //$location_id is id of a location from Squar
 $currency = 'USD'; //available currencies => https://docs.connect.squareup.com/api/connect/v2/?q=currency#type-currency
 $options = [
   'amount' => $amount,
-  'card_nonce' => $formNonce,
+  'source_id' => $formNonce,
   'location_id' => $location_id,
   'currency' => $currency
 ];
