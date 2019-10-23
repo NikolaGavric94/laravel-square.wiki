@@ -2,21 +2,27 @@
 
 This is the main facade of this package which is responsible for all interactions with Square API.
 
-Property `$data` in `charge method` is an `array` and can have following attributes:
+Property `$data` in `charge method` is an `array` and **can** have following attributes:
 
 ```php
 $data = [
     //Is in 'USD' currency and is in smallest denomination (cents). ($amount = 5000 == 50 Dollars)
-    'amount' => 5000,
+    'amount' => 5000, //mandatory
     
     //nonce reference => https://docs.connect.squareup.com/articles/adding-payment-form
-    'source_id' => 'some_formce_nonce',
+    'source_id' => 'some_form_nonce', //mandatory
     
     //$location_id is id of a location from Square
-    'location_id' => 'some_location_id',
+    'location_id' => 'some_location_id', //mandatory
     
     //available currencies => https://docs.connect.squareup.com/api/connect/v2/?q=currency#type-currency
-    'currency' => 'USD'
+    'currency' => 'USD', //optional, default=USD
+
+    //notes
+    'note' => 'Some note about this particular charge', //optional
+
+    //some kind of reference id to an object or resource
+    'reference_id' => 'some reference to this charge' //optional
 ]
 ```
 

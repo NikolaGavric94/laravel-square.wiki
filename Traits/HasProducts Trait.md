@@ -22,12 +22,15 @@ All relationships:
  * @param string $nonce
  * @param string $location_id
  * @param mixed $merchant
+ * @param array $options Can contain ['note', 'reference_id'] 
+ *  What these 2 represent you can read on this url below
+ *  https://github.com/NikolaGavric94/laravel-square/wiki/Square%20Facade#square-facade
  * @param mixed $customer
  * @param string $currency
- * 
+ *
  * @return \Nikolag\Square\Models\Transaction
  */
-public function charge(float $amount, string $nonce, string $location_id, $merchant, $customer = null, string $currency = 'USD') {}
+public function charge(float $amount, string $nonce, string $location_id, $merchant, array $options = [], $customer = null, string $currency = 'USD')
 
 /**
  * Check existence of an attribute in model

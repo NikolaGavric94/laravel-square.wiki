@@ -6,11 +6,13 @@ $amount = 5000; //Is in USD currency and is in smallest denomination (cents). ($
 $formNonce = 'some nonce'; //nonce reference => https://docs.connect.squareup.com/articles/adding-payment-form
 $location_id = 'some location id'; //$location_id is id of a location from Square
 $currency = 'USD'; //available currencies => https://docs.connect.squareup.com/api/connect/v2/?q=currency#type-currency
+$note = 'Note: This payment has been paid in full';
 $options = [
   'amount' => $amount,
   'source_id' => $formNonce,
   'location_id' => $location_id,
-  'currency' => $currency
+  'currency' => $currency,
+  'note' => $note
 ];
 
 $customer = array(
@@ -55,24 +57,41 @@ Square::charge($options);
 //example: when your location is in USA you can't use RSD currency
 //This is a restriction from Square.
 
+//Charging with reference to another object/resource
+$image = 'my-image.jpg'; // ex. Name of image customer is buying
+// or
+$image = 25; // Id of image customer is buying from database
+$reference_id = $image;
+$options['reference_id'] = $reference_id;
+Square::charge($options);
+
 //Create a customer, save it and charge him
 Square::setMerchant($merchant)->setCustomer($customer)->charge($options);
 ```
 
 ##### Trait approach
 ```php
+// Default test data
+$options = [
+  'note' => 'Customer bought a book',
+  'reference_id' => '5'
+];
+
 //Simple charge
 $merchant->charge($amount, $formNonce, $location_id);
 
-//Creating and charging a customer in one
-$merchant->charge($amount, $formNonce, $location_id, $customer);
+//Simple charge with additional options
+$merchant->charge($amount, $formNonce, $location_id, $options);
 
-//Creating and charging a customer in one
-$merchant->charge($amount, $formNonce, $location_id, $customer);
+//Creating and charging a customer in one without options
+$merchant->charge($amount, $formNonce, $location_id, [], $customer);
+
+//Creating and charging a customer in one with options
+$merchant->charge($amount, $formNonce, $location_id, $options, $customer);
 
 //Charging with different currency
 $currency = 'RSD';
-$merchant->charge($amount, $formNonce, $location_id, $customer, $currency);
+$merchant->charge($amount, $formNonce, $location_id, [], $customer, $currency);
 //IMPORTANT NOTE: Your location might not allow some currencies
 //example: when your location is in USA you can't use RSD currency
 //This is a restriction from Square.

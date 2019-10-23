@@ -11,10 +11,18 @@ $formNonce = 'some nonce';
 //$location_id is id of a location from Square
 $location_id = 'some location id';
 
+//note about this order
+$note = 'My first order made with Square';
+
+//some kind of reference id to an object or resource
+$reference_id = 'client_1_bought_file.pdf';
+
 $options = array(
   'amount' => $amount,
   'source_id' => $formNonce,
-  'location_id' => $location_id
+  'location_id' => $location_id,
+  'note' => $note,
+  'reference_id' => $reference_id
 );
 
 $products = array(
@@ -112,11 +120,14 @@ $order->charge($amount, $formNonce, $location_id);
 //Add a User who is a merchant/seller to the order and charge
 $order->charge($amount, $formNonce, $location_id, $merchant);
 
-//Add a User who is a customer/buyer to the order and charge him
-$order->charge($amount, $formNonce, $location_id, $merchant, $customer);
+//Add a User who is a merchant/seller to the order and charge with options
+$order->charge($amount, $formNonce, $location_id, $merchant, $options);
+
+//Add a User who is a customer/buyer to the order and charge him without options
+$order->charge($amount, $formNonce, $location_id, $merchant, [], $customer);
 
 //Change currency to something other than USD
-$order->charge($amount, $formNonce, $location_id, $merchant, $customer, 'RSD');
+$order->charge($amount, $formNonce, $location_id, $merchant, [], $customer, 'RSD');
 ```
 
 ## Order relationships and other functions inside HasProduct trait
