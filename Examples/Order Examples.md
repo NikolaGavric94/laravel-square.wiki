@@ -56,8 +56,6 @@ $discount = array(
 );
 
 $order = array(
-  'payment_service_identifier' => null,
-  'payment_service_type' => 'square',
   'products' => $products
 );
 ```
