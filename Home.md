@@ -20,6 +20,7 @@ Check our examples:
 - [Simple](https://github.com/NikolaGavric94/laravel-square/wiki/Simple%20Examples)
 - [With Customer system](https://github.com/NikolaGavric94/laravel-square/wiki/Customer%20Examples)
 - [With Order system](https://github.com/NikolaGavric94/laravel-square/wiki/Order%20Examples)
+- [With Fulfillments](https://github.com/NikolaGavric94/laravel-square/wiki/Order-Fulfillments)
 
 Read about our individual classes:
 
@@ -36,3 +37,7 @@ Read about our individual classes:
 	- [Order](https://github.com/NikolaGavric94/laravel-square/wiki/Orders)
 	- [Product](https://github.com/NikolaGavric94/laravel-square/wiki/Products)
 	- [Tax](https://github.com/NikolaGavric94/laravel-square/wiki/Taxes)
+
+- Advanced features
+
+	- [Webhooks](https://github.com/NikolaGavric94/laravel-square/wiki/Webhooks)
