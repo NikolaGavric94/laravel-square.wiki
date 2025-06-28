@@ -1,8 +1,25 @@
-# Examples of creating an order with a fulfillment
+## Table of Contents
 
-Imagine we have the following data available **(don't skip this part)**
+1. [Overview](#overview)
+2. [Examples](#examples)
+3. [Managing Fulfillment Details](#managing-fulfillment-details)
+4. [Adding fulfillment support to your Order model](#adding-fulfillment-support-to-your-order-model)
+
+## Overview
+
+The fulfillment system in Laravel Square supports three types of order fulfillment:
+- **Delivery**: Courier delivery to a recipient's address
+- **Pickup**: Customer pickup from a physical location
+- **Shipment**: Shipping via carrier services
+
+Each fulfillment type has specific details and validation requirements. The system uses a polymorphic relationship structure to handle different fulfillment detail types efficiently, which aligns with the relationship that the Square API uses to send fulfillment data.
+
+## Examples
+
+### Sample Data Structure
 
 ```php
+use Square\Models\FulfillmentType;
 use Nikolag\Square\Utils\Constants;
 
 //$amount is in USD currency and is in smallest denomination (cents). ($amount = 200 == 2 Dollars)
@@ -20,15 +37,15 @@ $note = 'My first order made with Square';
 //some kind of reference id to an object or resource
 $reference_id = 'client_1_bought_file.pdf';
 
-$options = array(
+$options = [
   'amount' => $amount,
   'source_id' => $formNonce,
   'location_id' => $location_id,
   'note' => $note,
   'reference_id' => $reference_id
-);
+];
 
-$products = array(
+$products = [
   [
     'name' => 'Shirt',
     'variation_name' => 'Large white',
@@ -44,7 +61,7 @@ $products = array(
     'quantity' => 1,
     'price' => 118.02
   ],
-);
+];
 
 $tax = array(
   'name' => 'Shipping tax',
@@ -63,17 +80,17 @@ $order = array(
 );
 
 // Referenced multiple times in the example below:
-$fulfillmentDetails = array(
-  'type'             => Constants::FULFILLMENT_TYPE_DELIVERY,
+$fulfillmentDetails = [
+  'type'             => FulfillmentType::DELIVERY,
   'state'            => 'PROPOSED',
   'delivery_details' => [
     'scheduled_type' => Constants::SCHEDULED_TYPE_ASAP,
     'placed_at'      => now(),
     'carrier'        => 'USPS',
   ]
-);
+];
 
-$fulfillmentRecipient = array(
+$fulfillmentRecipient = [
   'display_name'  => 'John Doe',
   'email_address' => 'johndoe@test.com',
   'phone_number'  => '1234567890',
@@ -84,10 +101,8 @@ $fulfillmentRecipient = array(
     'postal_code'                     => '94114',
     'country'                         => 'US',
   ],
-);
+];
 ```
-
-## Create or update an order with fulfillment details
 
 ### Facade approach
 
@@ -118,14 +133,14 @@ $square = Square::setOrder($order, $location_id)
 ### Trait approach
 
 ```php
-use Nikolag\Square\Utils\Constants;
+use Square\Models\FulfillmentType;
 use Nikolag\Square\Models\DeliveryDetails;
 use Nikolag\Square\Models\Order;
 use Nikolag\Square\Models\Recipient;
 
 // Create a new fulfillment (in this case, it's a delivery fulfillment type)
 $fulfillment = new Fulfillment([
-    'type' => Constants::FULFILLMENT_TYPE_DELIVERY
+    'type' => FulfillmentType::DELIVERY
 ]);
 
 // Create the related details (in this case, we're setting up a delivery fulfillment type)
@@ -147,4 +162,78 @@ $fulfillment->fulfillmentDetails->save();
 // Associate order with the fulfillment
 $fulfillment->order()->associate($order);
 $fulfillment->save();
+```
+
+
+## Managing Fulfillment Details
+
+### Updating Existing Fulfillments
+
+```php
+// Update fulfillment details on existing order
+$square = Square::setOrder($order, $location_id)->save();
+
+// Add fulfillment after order creation
+$square->setFulfillment($deliveryFulfillment)
+    ->setFulfillmentRecipient($recipientData);
+
+$square->save();
+```
+
+### Accessing Fulfillment Data
+
+```php
+// Get fulfillment from SquareService
+$fulfillment = $square->getFulfillment();
+$fulfillmentDetails = $square->getFulfillmentDetails();
+$recipient = $square->getFulfillmentRecipient();
+
+// Access fulfillment properties
+echo $fulfillment->type; // DELIVERY, PICKUP, or SHIPMENT
+echo $fulfillment->state; // PROPOSED, RESERVED, PREPARED, etc.
+echo $fulfillment->uid; // Square-generated unique ID
+```
+
+## Adding fulfillment support to your Order model
+
+In order to integrate fulfillment support to your Order model to create, update, modify or query fulfillments you will
+need to utilize the `HasFulfillments` trait.
+
+### HasFulfillments Trait
+
+Add fulfillment functionality to your models:
+
+```php
+use Nikolag\Square\Traits\HasFulfillments;
+
+class Order extends Model
+{
+    use HasFulfillments;
+
+    // Your model implementation
+}
+```
+
+### Usage
+
+Determine whether or not an order has a specific fulfillment:
+
+```php
+$order = Order::find(1);
+
+// Check if order has specific fulfillment
+$hasFulfillment = $order->hasFulfillment($fulfillmentModel);
+```
+
+or retrieve the fulfillment and it's details
+
+```php
+$order = Order::find(1);
+
+// Get all fulfillments for this order
+$fulfillments = $order->fulfillments;
+
+// Fulfillment has polymorphic relationship to details
+// Returns DeliveryDetails, PickupDetails, or ShipmentDetails
+$details = $order->fulfillment->fulfillmentDetails;
 ```
