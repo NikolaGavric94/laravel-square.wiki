@@ -121,9 +121,9 @@ $square->setFulfillment($fulfillmentDetails)
   ->setFulfillmentRecipient($fulfillmentRecipient);
 $square->save();
 
-// Model-based addition of fulfillment details while creating an order (create the models first)
-$fulfillmentDetailsModel = new FulfillmentDetails($fulfillmentDetails);
-$fulfillmentRecipientModel = new FulfillmentRecipient($fulfillmentRecipient);
+// Model-based addition of fulfillment while creating an order (create the models first)
+$fulfillmentModel = new Fulfillment($fulfillmentDetails);
+$fulfillmentRecipientModel = new Recipient($fulfillmentRecipient);
 $square = Square::setOrder($order, $location_id)
   ->setFulfillment($fulfillmentDetailsModel)
   ->setFulfillmentRecipient($fulfillmentRecipientModel)
@@ -135,6 +135,7 @@ $square = Square::setOrder($order, $location_id)
 ```php
 use Square\Models\FulfillmentType;
 use Nikolag\Square\Models\DeliveryDetails;
+use Nikolag\Square\Models\Fulfillment;
 use Nikolag\Square\Models\Order;
 use Nikolag\Square\Models\Recipient;
 
@@ -153,17 +154,16 @@ $recipient = new Recipient($fulfillmentRecipient);
 $order = new Order($order);
 
 // First, associate the recipient with the fulfillment details
-$deliveryFulfillmentDetails->associate()->associate($recipient);
+$delivery->recipient()->associate($recipient);
 
 // Next, associate the fulfillment with the fulfillment details and save
-$fulfillment->fulfillmentDetails()->associate($deliveryFulfillmentDetails);
+$fulfillment->fulfillmentDetails()->associate($delivery);
 $fulfillment->fulfillmentDetails->save();
 
 // Associate order with the fulfillment
 $fulfillment->order()->associate($order);
 $fulfillment->save();
 ```
-
 
 ## Managing Fulfillment Details
 
